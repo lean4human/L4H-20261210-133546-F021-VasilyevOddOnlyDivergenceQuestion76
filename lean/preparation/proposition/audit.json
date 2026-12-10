@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The initial value 1 is admissible. The natural number 0 is excluded by the guard.",
+      "clause": "positive_domain",
+      "conclusion": "Every term of the tested orbit therefore lies in the positive domain of Definition 1.1.",
+      "definitions": "The paper uses positive naturals. Lean uses naturals with the explicit guard 0 < x₀.",
+      "dependencies": "Natural number order and the two ceiling step formulas validate the domain restriction.",
+      "hypotheses": "The positivity guard applies to the initial value, and both step functions preserve positivity.",
+      "nonvacuity": "There is a positive starting value, for example 1. Its eligibility alone leaves divergence to be shown.",
+      "quantifiers": "The start is chosen existentially after the set and ranges over the positive integers.",
+      "scope_and_credit": "The domain comes from the last sentence on page 1 and Definition 1.1 on page 2 of Vasilyev v2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The number 1 is in O, whereas 0 and every positive even number are outside O.",
+      "clause": "odd_set",
+      "conclusion": "At all positive even inputs only the down branch is available, as required by Question 7.6.",
+      "definitions": "The predicate 0 < x ∧ x % 2 = 1 expresses exactly the positive odd integers.",
+      "dependencies": "The remainder test is the natural number formulation of congruence to 1 modulo 2.",
+      "hypotheses": "Any admissible S is contained in O, so every positive even integer lies outside S.",
+      "nonvacuity": "Both ∅ and O satisfy the subset condition, so the family of admissible maps is nonempty.",
+      "quantifiers": "The outer existential chooses one set of naturals, and its subset condition restricts every member.",
+      "scope_and_credit": "The restriction is Vasilyev’s positive odd domain in Question 7.6 and the Collatz set in Remark 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 1 the steps return 2 and 1. At x = 2 they return 3 and 1, respectively.",
+      "clause": "ceiling_steps",
+      "conclusion": "The two Lean values agree respectively with the up step and down step of Definition 1.1.",
+      "definitions": "For any natural m, (m + 1) / 2 in natural division equals the ceiling of m / 2 by parity.",
+      "dependencies": "The calculation uses integer arithmetic and natural division, with one division by two in each step.",
+      "hypotheses": "The ceiling identity applies with m = 3x and m = x. Both values are positive for x ≥ 1.",
+      "nonvacuity": "The same formulas give positive values for both odd and even positive inputs.",
+      "quantifiers": "The two step functions are defined on every positive input, regardless of whether it belongs to S.",
+      "scope_and_credit": "Both ceiling formulas and the single division convention are given by Vasilyev on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For S empty the map is D everywhere. For S = O its restriction to P is ordinary Collatz.",
+      "clause": "map_branches",
+      "conclusion": "One deterministic map is used along the entire orbit and only members of S take an up step.",
+      "definitions": "Lean’s conditional assigns U to members of S and D to all other inputs, as in equation (1.1).",
+      "dependencies": "Lean supplies the membership decision classically and uses the already defined positive ceiling steps.",
+      "hypotheses": "Classical decidability handles arbitrary sets S. The target adds the requirement S ⊆ O.",
+      "nonvacuity": "The conditional defines a map for every admissible set, so neither empty nor infinite sets pose a definition gap.",
+      "quantifiers": "For each fixed S and each positive x, exactly one branch is selected by membership of x in S.",
+      "scope_and_credit": "The branches are Vasilyev’s Definition 1.1, equation (1.1). The input set lists values at which to go up.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero returns x₀, and time one returns either U(x₀) or D(x₀) according to membership.",
+      "clause": "iterates",
+      "conclusion": "The sequence starts at x₀ and applies precisely the single map T_S at every successive index.",
+      "definitions": "The ^[n] notation means n iterations of the function, with the zeroth iterate the identity.",
+      "dependencies": "Function iteration acts on Lean naturals and is restricted to the positive orbit by the positivity guard and preservation.",
+      "hypotheses": "The input has 0 < x₀. Closure of both steps on positive values keeps every iterate positive.",
+      "nonvacuity": "The sequence has a value at every natural index because both branches are total.",
+      "quantifiers": "Every index is a natural number and the same S and x₀ specify the entire sequence.",
+      "scope_and_credit": "The iterates express the orbit of a map on positive integers described by Vasilyev on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "R empty gives ordinary Collatz. R = O gives D. Corollary 6.1 also preserves divergence existence after a singleton deletion from O.",
+      "clause": "arbitrary_removals",
+      "conclusion": "The same T_S is determined by every retained set and by its corresponding odd deletion set.",
+      "definitions": "Given S take R = O ∖ S. Given R ⊆ O, the retained up-step set is S = O ∖ R.",
+      "dependencies": "The equivalence uses relative set complement in O. Corollary 6.1 only supports the optional nonempty-deletion wording.",
+      "hypotheses": "The subset hypothesis prevents addition of even up-step inputs and places no size, density or periodicity restriction on R.",
+      "nonvacuity": "Admissible deletion sets include empty sets, singletons and infinite sets. The orbit condition is a further obligation.",
+      "quantifiers": "An arbitrary S inside O is permitted, equivalently an arbitrary removal set R inside O is permitted.",
+      "scope_and_credit": "Vasilyev’s Section 6 defines the removed odd numbers. The second sentence of Question 7.6 restates the first.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive bounds are cofinal in ℕ. The bound 0 is automatic for this positive orbit, and thresholds may be zero.",
+      "clause": "divergence",
+      "conclusion": "The orbit tends to positive infinity, with all sufficiently late indices satisfying each prescribed bound.",
+      "definitions": "Tendsto between the natural atTop filters says each lower bound is eventually met, and B + 1 converts ≥ to > B.",
+      "dependencies": "Eventuality in natural atTop and discreteness of natural order justify the strict-bound reading.",
+      "hypotheses": "The limit condition applies to the unrestricted sequence of times for the single admissible set and positive start.",
+      "nonvacuity": "The sequence exists at every index. A periodic tail lies below some bound and cannot satisfy this limit.",
+      "quantifiers": "For each positive natural bound there is a natural threshold after which every iterate exceeds that bound.",
+      "scope_and_credit": "The orbit paragraph on page 2 defines divergence as tending to infinity and explains eventual periodicity as the other case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "S = O is permitted and detects any ordinary Collatz divergence. The empty set sends every positive orbit to 1.",
+      "clause": "existence",
+      "conclusion": "The affirmative answer is the frozen existential proposition. Its negation excludes divergent orbits for every admissible set and start.",
+      "definitions": "The notation T_S uses the two ceiling steps of Definition 1.1, and O is the positive odd set.",
+      "dependencies": "The statement depends on the frozen definitions, iteration and the natural atTop filter. Proposition 2.3 supplies an equivalent graph formulation.",
+      "hypotheses": "The first witness satisfies S ⊆ O and the second satisfies 0 < x₀. Neither witness is fixed in advance.",
+      "nonvacuity": "The allowed sets and starts are nonempty domains, while finding or excluding a diverging pair is precisely the open question.",
+      "quantifiers": "The proposition chooses S first and one positive start x₀ for that S, followed by the universal eventual-bound property.",
+      "scope_and_credit": "Vasilyev poses one Question 7.6 on page 33, with explicit open-status restatements on pages 5 and 32.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2041ce9d2a3277a6034e119c27bfadbc33bdb16616c288b94ca251ce8a6abfd0",
+  "repository": "lean4human/L4H-20261210-133546-F021-VasilyevOddOnlyDivergenceQuestion76",
+  "reviewer_operation": "site-review-MtIZNdYtRgArTTsXD-U4P8ZQzEMsNTkYOyD-6WN81Xk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 7.6 on page 33 and its restatements on pages 5 and 32 give one existential question. The audited clauses cover the positive domain and odd set, the two ceiling steps and their branches, iteration, arbitrary removal from the odd set, the eventual bound definition, and the final existential proposition. Definition 1.1 and the orbit paragraph supply the conventions on page 2 and Section 6 supplies the deletion interpretation. The proof and disproof declarations in the frozen README refer to the same fixed proposition and its negation, respectively.",
+  "source_digest": "564a771487b66313fc7e1a36cf2e8a6026f1ae52f1f8ae7ab6e45bd7fceefdfb",
+  "target_id": "proposition"
+}
