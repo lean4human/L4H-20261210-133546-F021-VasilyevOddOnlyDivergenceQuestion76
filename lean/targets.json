@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133546-F021-VasilyevOddOnlyDivergenceQuestion76",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a set $S\\subseteq O$, where $O$ is the set of positive odd integers, and a positive integer $x_0$ such that $\\displaystyle\\lim_{n\\to\\infty}T_S^n(x_0)=+\\infty$? Equivalently, can removing some odd numbers from the Collatz set, without adding any even numbers, give a map with a divergent orbit?",
+          "title": "Vasilyev’s Question 7.6 on divergence by removing odd numbers from the Collatz set",
+          "value": "The ordinary Collatz map always goes up at odd numbers and down at even numbers. The problem asks whether allowing selected odd numbers to go down as well can yield an orbit escaping to infinity. By Proposition 2.3, an affirmative answer is equivalent to the positive odd integers failing to be force-bounded. A negative answer would in particular exclude divergent orbits of the ordinary Collatz map."
+        },
+        "zh": {
+          "statement": "设 $O$ 为正奇数集。是否存在集合 $S\\subseteq O$ 和正整数 $x_0$，使 $\\displaystyle\\lim_{n\\to\\infty}T_S^n(x_0)=+\\infty$？等价地，仅从 Collatz 集中删去奇数、而不加入任何偶数，能否得到具有发散轨道的映射？",
+          "title": "仅删去 Collatz 集中的奇数能否产生发散轨道（瓦西里耶夫问题 7.6）",
+          "value": "通常的 Collatz 映射在奇数处上升、偶数处下降。本题考察令选定的奇数也改为下降后，能否出现一条趋于无穷大的轨道。依据命题 2.3，肯定答案等价于正奇数集并非强制有界。否定答案尤其能够排除通常 Collatz 映射存在发散轨道的可能性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Oleg Vasilyev"
+        ],
+        "locator": "§7, Question 7.6 under “Families,” printed and PDF p. 33. The question is also left open in §1.6, p. 5, and §6.5, p. 32.",
+        "path": "README.md",
+        "prior_credit": "Vasilyev posed Question 7.6 and explicitly left it open on pp. 5 and 32. Proposition 2.3(b)–(c) identifies the question with the existence of a ray in the graph allowing up steps only at odd vertices. Corollary 6.1 shows that any finite deletion gives the same divergence-existence status as the ordinary Collatz map. Theorem 6.4 proves convergence to (1,2) for the particular deletion of the odd residue classes 9 and 15 modulo 16. Proposition 6.7 constructs an odd-only deletion set of lower density zero giving boundedness. Proposition 6.2 constructs divergence by adding even numbers to the Collatz set. These results leave Question 7.6 open in the cited version.",
+        "revision": "09b58750d657a2d6b3311a5bb0b00c6dcfa6d1f4",
+        "sha256": "564a771487b66313fc7e1a36cf2e8a6026f1ae52f1f8ae7ab6e45bd7fceefdfb"
+      },
+      "state": "preparing",
+      "target_digest": "3cdf44a36e6226c11aa820dbba99ebd9cc0bdb2d039e7c5fe36a87d88a0238bd"
+    }
+  }
 }
